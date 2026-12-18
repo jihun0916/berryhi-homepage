@@ -55,7 +55,7 @@ h1{font-size:clamp(3.5rem,6.32vw,5.75rem);font-weight:740;letter-spacing:-.059em
 .actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
 .art{position:relative;width:103%;aspect-ratio:1.48;isolation:isolate}
 .snapshot{position:absolute;overflow:hidden;background:white;width:51%;height:90%;border:clamp(3px,.34vw,6px) solid #fff;border-radius:9px;box-shadow:0 1px 3px #19171618,0 12px 23px -10px #251b1630}
-/* The prints stay sharp. The outer areas of each capture carry more camera motion. */
+/* Preserve original portraits. Use the native detail in the photo, with gentle peripheral motion and subdued highlights. */
 .snapshot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.035)}
 .day img{filter:url(#day-exposure)}
 .night img{filter:url(#night-exposure)}
@@ -256,7 +256,7 @@ nav .contact-link{display:none}
 #plan{position:relative;isolation:isolate;user-select:none;-webkit-user-select:none}
 #floor{width:100%}
 .friend{position:absolute;transform:translate(-50%,-50%);width:clamp(42px,12%,74px);aspect-ratio:1;touch-action:none;cursor:grab;border:3px solid white;box-shadow:0 0 0 3px var(--rim),0 5px 10px #251c1633;border-radius:50%;background:white;overflow:hidden}
-.friend img{width:100%;height:100%;pointer-events:none;object-fit:cover;object-position:center 18%;transform:scale(1.25);transform-origin:center 36%}
+.friend img{filter:url(#thumb-tone);width:100%;height:100%;pointer-events:none;object-fit:cover;object-position:center 18%;transform:scale(1.25);transform-origin:center 36%}
 .friend:focus-visible{outline-offset:6px}
 .friend:active{cursor:grabbing;z-index:1}
 #plan.apart .friend{width:10%;min-width:28px;box-shadow:0 0 0 2px var(--rim);pointer-events:none;border-width:2px}
@@ -298,3 +298,15 @@ nav .contact-link{display:none}
  .explain h2{font-size:2.1rem}
 }
 @media(max-width:365px){.modes button{padding-inline:6px;font-size:.82rem}}
+.snapshot img.trail{opacity:.24}
+/* The left selfie is mirrored so the waving hand stays visible. */
+.day img{transform:scale(-1.09,1.09) rotate(-2deg);transform-origin:50% 42%}
+.night img{transform:scale(1.026);transform-origin:52% 29%}
+.noon img{transform:scale(1.29) rotate(-3.5deg);transform-origin:22% 37%}
+.day:after,.night:after,.noon:after{content:"";position:absolute;inset:0;pointer-events:none}
+.day:after{background:linear-gradient(122deg,rgba(221,235,255,.042),transparent 62%,rgba(26,31,45,.055))}
+.night:after{background:linear-gradient(47deg,rgba(10,12,27,.10),rgba(24,19,28,.032) 60%,transparent)}
+.noon:after{background:linear-gradient(100deg,rgba(255,216,169,.035),transparent 37%,rgba(45,27,25,.12))}
+.snapshot:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 156 156' width='156' height='156' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='%23888' filter='url(%23n)' d='M0 0h156v156H0z'/%3E%3C/svg%3E");background-size:125px 125px;opacity:.046}
+.night:before{opacity:.067}
+.friend:first-child img{transform:scale(-1.25,1.25)}

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParameterRoom by BerryHi</title>
+<meta name="description" content="ParameterRoom by BerryHi brings your room and your friends’ rooms together in mixed reality on Meta Quest.">
+<meta name="theme-color" content="#f9f8f4">
+<link rel="icon" href="media/icon.png">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <filter id="day-exposure" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox"><feGaussianBlur stdDeviation=".00225 .00112" edgeMode="duplicate"/></filter>
+ <filter id="night-exposure" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox"><feGaussianBlur stdDeviation=".0017 .00195" edgeMode="duplicate"/></filter>
+ <filter id="day-motion" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+  <feGaussianBlur stdDeviation=".005 .00225" edgeMode="duplicate" result="soft"/>
+  <feOffset in="soft" dx=".005" dy="-.0024"/>
+  <feComposite in2="soft" operator="arithmetic" k2=".32" k3=".68"/>
+ </filter>
+ <filter id="night-motion" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+  <feGaussianBlur stdDeviation=".0031 .0038" edgeMode="duplicate" result="soft"/>
+  <feOffset in="soft" dx="-.0025" dy=".0043"/>
+  <feComposite in2="soft" operator="arithmetic" k2=".33" k3=".67"/>
+ </filter>
+ <symbol id="headset" viewBox="0 0 24 24"><path d="M3.2 7.9A3.6 3.6 0 0 1 6.8 5h10.4a3.6 3.6 0 0 1 3.6 2.9l1.1 6.6a3 3 0 0 1-2.9 3.6h-2.4c-2.1 0-2.4-2.7-4.6-2.7s-2.5 2.7-4.6 2.7H5a3 3 0 0 1-2.9-3.6Z"/><path d="m6.9 9.8-.3 2m10.5-2 .3 2"/></symbol>
+ <symbol id="envelope" viewBox="0 0 24 24"><rect x="2.3" y="4.4" width="19.4" height="15.2" rx="3"/><path d="m3.6 6 7 5.7a2.2 2.2 0 0 0 2.8 0l7-5.7"/></symbol>
+ <symbol id="meta" viewBox="0 0 34 23"><path d="M17 10C13 4 11 2.4 8.9 2.4 4.85 2.4 2 10.8 2 15.2c0 3.2 1.5 5.2 4 5.2 3.6 0 6-4.2 11.2-12C20 4.15 22 2.4 24.6 2.4c4.35 0 7.4 7.6 7.4 12.7 0 3.4-1.55 5.3-4.1 5.3-3.85 0-5.55-2.7-10.9-10.4Z" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" fill="none"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+
+ <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3M2 12h20"/></symbol>
+ </defs>
+</svg>
+<header>
+<nav class="wrap inline" aria-label="Main">
+ <a href="#overview" class="inline brand" aria-label="BerryHi — ParameterRoom home">
+  <img src="media/berryhi-logo.png" width="3643" height="819" alt="BerryHi">
+ </a>
+ <div class="links" id="links">
+  <a href="#overview" aria-current="location">Overview</a>
+  <a href="#how">How it works</a>
+  <a href="#features">Features</a>
+  <a href="#requirements">Requirements</a>
+  <a class="narrow" href="#contact">Contact us</a>
+ </div>
+ <a class="button contact-link" href="#contact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#envelope"/></svg>Contact us</a>
+ <button id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="links"><svg class="icon hamburger" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close"><use href="#x"/></svg></button>
+</nav>
+</header>
+<main>
+<section class="hero" id="overview" aria-labelledby="title">
+ <div class="wrap stage">
+  <div class="pitch">
+   <h1 id="title">Miles apart<span>.</span><br>Same room<span>.</span></h1>
+   <p><strong>ParameterRoom</strong> brings your rooms together on Meta Quest. Walk over to your friends, wave, and say hi.</p>
+   <div class="actions">
+    <!-- Store link is off until the app is listed again: https://www.meta.com/experiences/parameterroom/24417022141334169/ -->
+   <span class="button soon"><svg viewBox="0 0 34 23" aria-hidden="true"><use href="#meta"/></svg>Back soon on Quest</span>
+    <button class="button secondary" id="watch" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 3.7Q4 1 6.6 2.5l10 6.1q2.2 1.4 0 2.8l-10 6.1Q4 19 4 16.3Z"/></svg>Watch demo</button>
+   </div>
+  </div>
+  <figure class="art">
+   <div class="snapshot day"><img src="media/friend-sofa.webp" fetchpriority="high" alt="A friend waving from her couch in a Quest headset."></div>
+   <div class="snapshot night"><img src="media/friend-desk.webp" fetchpriority="high" alt="Another friend wearing his headset at home as a ginger cat climbs into his lap."></div>
+   <div class="snapshot noon"><img src="media/friend-kitchen.webp" fetchpriority="high" alt="A third friend laughing as she adjusts her headset in her kitchen."></div>
+  </figure>
+ </div>
+</section>
+<section class="meeting wrap" id="how" aria-labelledby="how-title">
+ <div class="explain">
+  <h2 id="how-title">How three friends meet</h2>
+  <div class="steps">
+   <h3>Start in your own rooms</h3>
+   <p>You’re by the sofa, one friend is at a desk, and another is in the kitchen. Each of you saves a room in Quest’s Space Setup. Then you all join the same ParameterRoom session.</p>
+   <h3>Meet on common ground</h3>
+   <p>ParameterRoom lines up the three rooms to find as much shared space as possible. You see both friends as avatars and can talk and wave to each other.</p>
+   <h3>Watch the rooms change</h3>
+   <p>As your friend walks back to their desk, more of their study comes into view. Outside the shared area, wherever rooms overlap, you see the room of the person closest to that spot.</p>
+  </div>
+  <p class="research">Based on <a href="https://hayleymol.github.io/VoronoiRooms_TOG/" target="_blank" rel="noopener">Voronoi Rooms</a> research at KAIST.</p>
+ </div>
+ <figure class="example">
+  <div class="modes" role="group" aria-label="View the three rooms">
+   <button type="button" data-mode="separate" aria-pressed="false">At home</button>
+   <button type="button" data-mode="joined" aria-pressed="true">Together</button>
+   <button type="button" data-mode="footage" aria-pressed="false">In the app</button>
+  </div>
+  <div id="plan-area">
+   <div id="plan">
+    <svg viewBox="0 0 600 380" id="floor" aria-hidden="true">
+     <defs>
+      <g id="couch" stroke="#416179" stroke-width="3" stroke-linejoin="round" fill="#f1f8fc">
+       <rect width="89" height="165" rx="13"/><rect x="13" y="14" width="65" height="68" rx="9"/><rect x="13" y="82" width="65" height="69" rx="9"/>
+       <rect width="22" height="165" rx="9" fill="#90b8d5"/><rect x="7" y="1" width="81" height="20" rx="8" fill="#9ec3dd"/><rect x="7" y="144" width="81" height="20" rx="8" fill="#9ec3dd"/>
+       <rect x="21" y="39" width="31" height="32" rx="7" transform="rotate(-14 37 55)" fill="#c0dae7"/>
+      </g>
+      <g id="desk" stroke="#376c5e" stroke-width="3" stroke-linejoin="round" fill="#e9f9ec">
+       <rect width="160" height="65" rx="6"/><rect x="59" y="9" width="46" height="16" rx="3" fill="#92c7b2"/><rect x="40" y="12" width="84" height="9" rx="3" fill="#72af9c"/>
+       <rect x="47" y="36" width="66" height="20" rx="3" fill="#c2e6d2"/><rect x="123" y="36" width="12" height="17" rx="6"/>
+       <rect x="48" y="69" width="64" height="46" rx="15" fill="#91c4b0"/><rect x="46" y="103" width="68" height="15" rx="7" fill="#62a98f"/>
+      </g>
+      <g id="counter" stroke="#9f5645" stroke-width="3" stroke-linejoin="round" fill="#fff4eb">
+       <rect width="183" height="68" rx="6"/><path d="M79 0V68M128 0V68"/>
+       <rect x="10" y="10" width="58" height="48" rx="8" fill="#ffcab3"/><circle cx="39" cy="25" r="4"/><rect x="35" y="38" width="8" height="23" rx="3" fill="white"/>
+       <circle cx="155" cy="18" r="10"/><circle cx="155" cy="48" r="12"/>
+      </g>
+      <g id="pot" stroke="#427562" stroke-width="2.6" fill="#82b49d"><circle r="23" fill="#fff9ed"/><path d="M0 0Q-40-3-25-22Q-4-29 0 0Q-3-40 18-27Q28-6 0 0Q37-21 30 4Q27 18 0 0Q32 22 10 29Q-5 23 0 0Q-10 33-24 20Q-35 6 0 0Z"/></g>
+      <g id="lounge"><use href="#couch" x="37" y="106"/><use href="#pot" x="76" y="65"/><circle cx="82" cy="311" r="24" fill="#f5fafc" stroke="#416179" stroke-width="3"/><circle cx="82" cy="311" r="12" fill="#b5d4ea" stroke="#416179" stroke-width="2"/></g>
+      <g id="study"><use href="#desk" x="385" y="32"/></g>
+      <g id="kitchen"><use href="#counter" x="370" y="280"/><circle cx="514" cy="240" r="17" stroke="#9f5645" stroke-width="3" fill="#fff4eb"/></g>
+      <pattern id="boards" width="120" height="42" patternUnits="userSpaceOnUse"><path d="M0 0H120M0 21H120M20 0V21M80 21V42" fill="none" stroke="#423325" opacity=".1" stroke-width="1.4"/></pattern>
+      <clipPath id="frame"><rect x="20" y="16" width="560" height="348" rx="16"/></clipPath>
+      <clipPath id="cell0"><polygon/></clipPath><clipPath id="cell1"><polygon/></clipPath><clipPath id="cell2"><polygon/></clipPath>
+      <g id="common"><rect x="214" y="136" width="172" height="108" rx="12" stroke="#625b52" stroke-width="2.5" stroke-dasharray="7 6" fill="#fffdf6"/></g>
+     </defs>
+     <g id="joined">
+      <g clip-path="url(#frame)">
+       <g clip-path="url(#cell0)"><rect width="600" height="380" fill="#c9e2f4"/><rect width="600" height="380" fill="url(#boards)"/><use href="#lounge"/></g>
+       <g clip-path="url(#cell1)"><rect width="600" height="380" fill="#c5ebd9"/><rect width="600" height="380" fill="url(#boards)"/><use href="#study"/></g>
+       <g clip-path="url(#cell2)"><rect width="600" height="380" fill="#ffd7c5"/><rect width="600" height="380" fill="url(#boards)"/><use href="#kitchen"/></g>
+       <g fill="none" stroke="#fff" stroke-width="4"><polygon id="edge0"/><polygon id="edge1"/><polygon id="edge2"/></g>
+       <use href="#common"/>
+       <text x="300" y="197" font-size="19" text-anchor="middle" font-weight="650" fill="#494541">Shared floor</text>
+      </g>
+      <rect x="20" y="16" width="560" height="348" rx="16" stroke="#575955" stroke-width="5" fill="none"/>
+     </g>
+     <g id="separate" style="display:none"></g>
+    </svg>
+    <div id="people"></div>
+   </div>
+   <div class="map-tools">
+    <span id="tip">Drag a portrait to see the boundaries shift.</span>
+    <button id="reset-map" type="button">Reset</button>
+   </div>
+  </div>
+  <div id="player" hidden></div>
+  <figcaption id="caption" aria-live="polite">Interactive illustration · The dashed area is shared by all three.</figcaption>
+ </figure>
+</section>
+<section class="features wrap" aria-label="Features" id="features">
+ <div class="tabs" role="tablist" aria-label="Explore features">
+  <button class="tab" id="spaces-tab" role="tab" aria-controls="spaces" aria-selected="true">
+   <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9.1 5v10L12 22l-9.1-5V7Z" fill="currentColor" fill-opacity=".08"/><path d="M3 7 12 12 21 7M12 12V22M7.4 4.5l9.2 5V14"/></svg></span>
+   <span><strong>Shared spaces</strong><small>Talk and gesture through your avatar.</small></span>
+  </button>
+  <button class="tab" id="reality-tab" role="tab" aria-controls="reality" aria-selected="false" tabindex="-1">
+   <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#headset"/></svg></span>
+   <span><strong>Mixed reality</strong><small>See your own room as you chat.</small></span>
+  </button>
+  <button class="tab" id="camera-tab" role="tab" aria-controls="camera" aria-selected="false" tabindex="-1">
+   <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9q0-3 3-3h2l1.4-2q.5-.8 1.7-.8h3.8q1.2 0 1.7.8L17 6h2q3 0 3 3v8q0 3-3 3H5q-3 0-3-3Z"/><circle cx="12" cy="12.6" r="4" fill="currentColor" fill-opacity=".1"/><path d="M18.5 9h.01"/></svg></span>
+   <span><strong>Photo sharing</strong><small>Show everyone a photo from home.</small></span>
+  </button>
+ </div>
+ <article class="panel" id="spaces" role="tabpanel" aria-labelledby="spaces-tab" tabindex="0">
+  <img src="media/together.jpg" width="1024" height="540" alt="Two avatars talking where different rooms meet">
+  <div class="description">
+   <h2>Talk face to face</h2>
+   <p>Your friends see your avatar turn, walk, and gesture as you do. Point to something in your space or turn toward the person you’re talking to.</p>
+  </div>
+ </article>
+ <article class="panel" id="reality" role="tabpanel" aria-labelledby="reality-tab" tabindex="0" hidden>
+  <img src="media/mixed.jpg" width="1200" height="722" alt="A bedroom with one half virtual and the other half real">
+  <div class="description"><h2>See your own surroundings</h2><p>Turn on Mixed Reality Mode to see your own furniture alongside your friends’ avatars. Only you see this view of your room.</p></div>
+ </article>
+ <article class="panel" id="camera" role="tabpanel" aria-labelledby="camera-tab" tabindex="0" hidden>
+  <img src="media/snapshot.jpg" width="1200" height="723" alt="Three people looking at photos floating around them">
+  <div class="description"><h2>Share a glimpse of home</h2><p>Take a picture with the Mixed Reality Camera. It appears in the shared space so everyone can see it together.</p></div>
+ </article>
+</section>
+<section class="scan">
+ <div class="wrap split">
+  <div class="copy"><span class="badge">Coming in version 0.2</span><h2>Your room in 3D</h2>
+   <p>Walk around your room once to create a 3D model. It stays on your headset, and friends can only see it if you turn on sharing.</p>
+  </div>
+  <img src="media/myroom.webp" width="1300" height="983" loading="lazy" alt="A 3D model of a bedroom with a desk and sofa, seen from above">
+ </div>
+</section>
+<section class="wrap requirements" id="requirements">
+ <div><h2>What you need</h2>
+  <!-- Store link is off until the app is listed again: https://www.meta.com/experiences/parameterroom/24417022141334169/ -->
+   <span class="button soon"><svg viewBox="0 0 34 23" aria-hidden="true"><use href="#meta"/></svg>Back soon on Quest</span>
+ </div>
+ <ul>
+  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#headset"/></svg><div><h3>Meta Quest headset</h3><p>Use a Quest 2, Pro, 3, or 3S. The Mixed Reality Camera and room scanning require a Quest 3 or 3S.</p></div></li>
+  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#scan"/></svg><div><h3>Space Setup</h3><p>Save your room in Space Setup on your headset before you join.</p></div></li>
+  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.4" r="4.3"/><path d="M4 21v-1q0-5 8-5t8 5v1"/></svg><div><h3>An account</h3><p>You need an account and must be at least 13 years old to use ParameterRoom.</p></div></li>
+ </ul>
+</section>
+</main>
+<footer id="contact">
+ <div class="wrap support">
+  <div><h2>Talk to us</h2><p>Email BerryHi for help with ParameterRoom, to report a problem, or to request data deletion.</p></div>
+  <div class="email"><a class="mail" href="mailto:parameterroom@berryhi.com">parameterroom@berryhi.com</a>
+   <button class="circle" id="copy" title="Copy email address" aria-label="Copy email address"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H5"/></svg></button><span role="status" id="result"></span>
+  </div>
+ </div>
+ <div class="wrap legal inline">
+  <img src="media/berryhi-mark.png" width="1811" height="1806" loading="lazy" alt="BerryHi">
+  <span>BerryHi Inc. <span lang="ko">(주식회사 베리하이)</span></span>
+  <a href="privacy/" class="policy">Privacy policy</a>
+  <a href="privacy/#ko" lang="ko" class="policy">개인정보처리방침</a>
+ </div>
+</footer>
+<dialog id="demo" aria-labelledby="demo-title">
+ <div class="dialog-bar"><h2 id="demo-title">Three friends in ParameterRoom</h2><button class="circle" aria-label="Close demo" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg></button></div>
+ <video controls muted playsinline loop preload="none" poster="media/demo.webp" width="1272" style="aspect-ratio:1272/1104" aria-label="Silent app demo showing three rooms whose walls shift as the avatars walk around."><source src="media/demo.mp4" type="video/mp4"></video>
+ <p class="demo-note">Watch the floor by the sofa. As the three friends move, different parts of their rooms come into view.</p>
+</dialog>
+<script src="home.js"></script>
+</body>
+</html>

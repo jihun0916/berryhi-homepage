@@ -170,6 +170,10 @@ all('dialog').forEach(d=>{
  
  d.addEventListener('pointerdown',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
 });
+// The trailer has sound, so it has its own player.
+const trailer=$('#trailer'), film=$('#trailer video');
+$('#watch-trailer').onclick=()=>{trailer.showModal();film.play().catch(()=>{})};
+trailer.onclose=()=>{film.pause();film.currentTime=0};
 let timeout;
 $('#copy').onclick=async()=>{
  const mail=$('.mail'),result=$('#result');

@@ -78,7 +78,7 @@
   <h2 id="how-title">How three friends meet</h2>
   <div class="steps">
    <h3>Start in your own rooms</h3>
-   <p>You’re by the sofa, one friend is at a desk, and another is in the kitchen. Each of you saves a room in Quest’s Space Setup. Then you all join the same ParameterRoom session.</p>
+   <p>You’re by the sofa, one friend is at a desk, and another is in the kitchen. Each of you saves a room in Quest’s Space Setup. Then you all join the same hive. Make it public, or private with a six-digit code for your friends.</p>
    <h3>Meet on common ground</h3>
    <p>ParameterRoom lines up the three rooms to find as much shared space as possible. You see both friends as avatars and can talk and wave to each other.</p>
    <h3>Watch the rooms change</h3>
@@ -175,12 +175,29 @@
   <div class="description"><h2>Share a glimpse of home</h2><p>Take a picture with the Mixed Reality Camera. It appears in the shared space so everyone can see it together.</p></div>
  </article>
 </section>
-<section class="scan">
+<section class="toys wrap" id="toys" aria-labelledby="toys-title">
+ <div class="toys-head">
+  <h2 id="toys-title">Ten toys to share</h2>
+  <div><p>Pick your toys when you create a hive, or press Random for a surprise. Use controllers or your bare hands.</p>
+  <button class="button secondary" id="watch-trailer" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 3.7Q4 1 6.6 2.5l10 6.1q2.2 1.4 0 2.8l-10 6.1Q4 19 4 16.3Z"/></svg>Watch trailer</button></div>
+ </div>
+ <div class="shots">
+  <figure><img src="media/toys-group.webp" width="1280" height="720" loading="lazy" alt="Three avatars with a toy sword, a cat mask, and a purple magic hat"><figcaption><strong>Dress up</strong> A mask changes your voice. The magic hat makes you bigger or smaller.</figcaption></figure>
+  <figure><img src="media/toys-pen.webp" width="1280" height="720" loading="lazy" alt="An avatar drawing a red heart in the air with a 3D pen"><figcaption><strong>Draw in the air</strong> Leave 3D pen drawings that everyone can walk around.</figcaption></figure>
+  <figure><img src="media/toys-board.webp" width="1280" height="720" loading="lazy" alt="Three avatars around a floating board game"><figcaption><strong>Play a round</strong> Choose Five in a Row, Four Drop, Reversi, or Dice Race.</figcaption></figure>
+ </div>
+ <p class="more">There’s also a toy blaster, a bow, a sword, a target, a group camera with a timer, and a live miniature of everyone’s rooms.</p>
+</section>
+<section class="scan" id="my-room" aria-labelledby="scan-title">
  <div class="wrap split">
-  <div class="copy"><span class="badge">Coming in version 0.2</span><h2>Your room in 3D</h2>
-   <p>Walk around your room once to create a 3D model. It stays on your headset, and friends can only see it if you turn on sharing.</p>
+  <div class="copy"><h2 id="scan-title">Bring your real room</h2>
+   <p>Look around your room to build a 3D copy, right on your headset. Friends can only see it if you turn on sharing.</p>
+   <ul class="points">
+    <li><strong>Hide a spot</strong> Cover anything you’d rather keep private. It’s erased before your room is sent.</li>
+    <li><strong>Update a corner</strong> Moved something? Place the 3D frame around it and look from a few sides.</li>
+   </ul>
   </div>
-  <img src="media/myroom.webp" width="1300" height="983" loading="lazy" alt="A 3D model of a bedroom with a desk and sofa, seen from above">
+  <img src="media/real-room.webp" width="1280" height="720" loading="lazy" alt="A friend’s avatar standing in a scanned real room with a red sofa">
  </div>
 </section>
 <section class="wrap requirements" id="requirements">
@@ -212,6 +229,10 @@
  <div class="dialog-bar"><h2 id="demo-title">Three friends in ParameterRoom</h2><button class="circle" aria-label="Close demo" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg></button></div>
  <video controls muted playsinline loop preload="none" poster="media/demo.webp" width="1272" style="aspect-ratio:1272/1104" aria-label="Silent app demo showing three rooms whose walls shift as the avatars walk around."><source src="media/demo.mp4" type="video/mp4"></video>
  <p class="demo-note">Watch the floor by the sofa. As the three friends move, different parts of their rooms come into view.</p>
+</dialog>
+<dialog id="trailer" aria-labelledby="trailer-title">
+ <div class="dialog-bar"><h2 id="trailer-title">ParameterRoom trailer</h2><button class="circle" aria-label="Close trailer" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg></button></div>
+ <video controls playsinline preload="none" poster="media/trailer.webp" width="1280" height="720" aria-label="ParameterRoom trailer with music and on-screen captions"><source src="media/trailer.mp4" type="video/mp4"></video>
 </dialog>
 <script src="home.js"></script>
 </body>
